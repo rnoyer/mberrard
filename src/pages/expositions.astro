@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import ExpositionsTable from '../components/ExpositionsTable.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { selectExpositions, toRow } from '../lib/expositions';
+
+const entries = await getCollection('expositions');
+const posthumes = selectExpositions(entries, 'posthume').map(toRow);
+const personnelles = selectExpositions(entries, 'personnelle').map(toRow);
+---
+
+<BaseLayout title="Expositions">
+	<h1>Expositions posthumes</h1>
+	<ExpositionsTable rows={posthumes} stripe="even" caption="Expositions posthumes par année" />
+
+	<h1 class="spaced">Expositions personnelles</h1>
+	<ExpositionsTable rows={personnelles} stripe="odd" caption="Expositions personnelles par année" />
+</BaseLayout>
+
+<style>
+	.spaced {
+		margin-top: 3.5em;
+	}
+</style>

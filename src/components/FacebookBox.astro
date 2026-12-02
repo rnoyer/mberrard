@@ -1,0 +1,33 @@
+---
+const PAGE_ID = '127768187235766';
+const params = new URLSearchParams({
+	href: `https://www.facebook.com/${PAGE_ID}`,
+	tabs: 'timeline',
+	width: '240',
+	height: '587',
+	small_header: 'false',
+	adapt_container_width: 'true',
+	hide_cover: 'false',
+	show_facepile: 'true',
+});
+---
+
+<iframe
+	class="facebook-box"
+	title="Mireille Berrard sur Facebook"
+	src={`https://www.facebook.com/plugins/page.php?${params}`}
+	width="240"
+	height="587"
+	loading="lazy"
+	allow="encrypted-media"></iframe>
+
+<style>
+	.facebook-box {
+		display: block;
+		width: 240px;
+		max-width: 100%;
+		height: 587px;
+		border: 0;
+		overflow: hidden;
+	}
+</style>

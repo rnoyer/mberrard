@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import pdfIcon from '../assets/design/pdf-icon.gif';
+
+interface Props {
+	title: string;
+	subtitle?: string;
+	/** Rendered Markdown body. */
+	html: string;
+	document?: { url: string; label: string };
+}
+
+const { title, subtitle, html, document } = Astro.props;
+---
+
+<article class="article">
+	<h2>
+		{title}
+		{
+			subtitle && (
+				<>
+					<br />
+					{subtitle}
+				</>
+			)
+		}
+	</h2>
+	<div class="article-body" set:html={html} />
+	{
+		document && (
+			<p class="article-document">
+				<a class="document-link" href={document.url} target="_blank" rel="noopener noreferrer">
+					{document.label}
+				</a>
+				<Image src={pdfIcon} alt="" width={32} height={32} />
+			</p>
+		)
+	}
+</article>
+
+<style>
+	.article {
+		padding-bottom: 8px;
+		border-bottom: 1px solid #aaa;
+		margin-bottom: 8px;
+	}
+
+	.article:last-child {
+		border-bottom: 0;
+	}
+
+	h2 {
+		font-size: 1.5em;
+		margin-block: 0.83em;
+	}
+
+	.article-body :global(p) {
+		text-align: justify;
+	}
+
+	.article-body:has(+ .article-document) :global(p:last-child) {
+		margin-bottom: 0;
+	}
+
+	.article-document {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		margin-top: 0;
+	}
+</style>

@@ -1,0 +1,92 @@
+---
+import { GALLERY_LINKS, MAIN_LINKS } from "../data/navigation";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <p class="footer-copyright">
+    Copyright © {year} Mireilleberrard.com · Tous droits réservés · Développé
+    par{" "}
+    <a
+      href="https://altitude.rnoyer.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Altitude.com
+    </a>
+    .
+  </p>
+  <nav class="footer-links" aria-label="Liens du pied de page">
+    <p>
+      {MAIN_LINKS.map(({ href, label, short }, i) => (
+        <>
+          {i > 0 && <span class="sep">|</span>}
+          <a href={href}>{short ?? label}</a>
+        </>
+      ))}
+    </p>
+    <p>
+      Galerie des :{" "}
+      {GALLERY_LINKS.map(({ href, short }, i) => (
+        <>
+          {i > 0 && <span class="sep">|</span>}
+          <a href={href}>{short}</a>
+        </>
+      ))}
+    </p>
+  </nav>
+</footer>
+
+<style>
+  .site-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 5px;
+  }
+
+  p {
+    margin: 0 0 12px;
+  }
+
+  .footer-copyright {
+    max-width: 511px;
+    font-size: 10px;
+  }
+
+  .footer-copyright a {
+    color: #740d04;
+  }
+
+  .footer-links {
+    font-size: 12px;
+    color: var(--color-brand);
+    text-align: right;
+  }
+
+  .footer-links a {
+    color: inherit;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .footer-links a:hover,
+  .footer-links a:focus-visible {
+    text-decoration: underline;
+  }
+
+  .sep {
+    margin-inline: 0.6em;
+  }
+
+  @media (max-width: 720px) {
+    .site-footer {
+      flex-direction: column-reverse;
+    }
+
+    .footer-links {
+      text-align: left;
+    }
+  }
+</style>

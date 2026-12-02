@@ -1,0 +1,70 @@
+---
+export interface ExpositionRow {
+	id: string;
+	/** Year labels, stacked when the row spans several years. */
+	years: string[];
+	/** Rendered Markdown list of the exhibitions. */
+	html: string;
+}
+
+interface Props {
+	rows: ExpositionRow[];
+	/** Which rows get the grey background, to match the original tables. */
+	stripe?: 'odd' | 'even';
+	caption?: string;
+}
+
+const { rows, stripe = 'even', caption } = Astro.props;
+---
+
+<table class:list={['expositions', `stripe-${stripe}`]}>
+	{caption && <caption class="visually-hidden">{caption}</caption>}
+	<tbody>
+		{
+			rows.map(({ years, html }) => (
+				<tr>
+					<th scope="row">
+						{years.map((year, i) => (
+							<>
+								{i > 0 && <br />}
+								{year}
+							</>
+						))}
+					</th>
+					<td set:html={html} />
+				</tr>
+			))
+		}
+	</tbody>
+</table>
+
+<style>
+	.expositions {
+		width: 100%;
+		border-spacing: 3px;
+		text-align: left;
+	}
+
+	th,
+	td {
+		padding: 2px;
+		vertical-align: middle;
+	}
+
+	th {
+		width: 11%;
+		text-align: center;
+	}
+
+	.stripe-odd tr:nth-child(odd),
+	.stripe-even tr:nth-child(even) {
+		background: var(--color-stripe);
+	}
+
+	/* Each exhibition sits on its own line, like the original <br>-separated cells. */
+	td :global(ul) {
+		margin: 12px 0;
+		padding: 0;
+		list-style: none;
+	}
+</style>

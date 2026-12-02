@@ -1,0 +1,12 @@
+---
+import GalleryGrid from '../components/GalleryGrid.astro';
+import { GALERIES } from '../data/galeries';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const galerie = GALERIES.huiles;
+---
+
+<BaseLayout title={galerie.titre}>
+	<h1>{galerie.titre}</h1>
+	<GalleryGrid galerie={galerie} />
+</BaseLayout>

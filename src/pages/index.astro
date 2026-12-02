@@ -1,59 +1,230 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import portrait from '../assets/images/mireille-berrard-portrait.jpg';
+import avecMenuhin from '../assets/images/mireille-berrard-yehudi-menuhin.jpg';
+import ExpositionsTable from '../components/ExpositionsTable.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { selectExpositions, toRow } from '../lib/expositions';
+
+const personnelles = selectExpositions(await getCollection('expositions'), 'personnelle').map(toRow);
+
+const participations: { years: string[]; lines: string[] }[] = [
+	{ years: ['2000'], lines: ['250 ème anniversaire de la mort de J.S. Bach, Salle Pleyel, Paris.'] },
+	{ years: ['1999'], lines: ['150 ème anniversaire de la mort de Chopin, Salle Pleyel, Paris.'] },
+	{ years: ['1998'], lines: ['Centenaire de la naissance de Gershwin, Espace Confluences, Lyon (France).'] },
+	{ years: ['1997'], lines: ['Bicentenaire de la mort de Schubert, Espace Charles Péguy, Lyon (France).'] },
+	{ years: ['1995'], lines: ['Cinquantenaire de la mort de Bartók, Maison de la rencontre à Écully (France).'] },
+	{ years: ['1994'], lines: ['Centenaire de la mort de Chabrier, Montréal (Canada).'] },
+	{ years: ['1993'], lines: ['Centenaire de la mort de Tchaïkovski, Lyon, Paris, Gstaad (Suisse).'] },
+	{
+		years: ['1991'],
+		lines: [
+			'Bicentenaire de la mort de Mozart Gstaad (Suisse), Versailles (France).',
+			'Hommage à Chabrier pour le 150e anniversaire de sa naissance, Ambert, (France).',
+		],
+	},
+	{ years: ['1988'], lines: ['24e Festival de Musique de Chambre, Chirens, Isère (France).'] },
+	{ years: ['1986'], lines: ['Semaines Musicales, Ascona (Suisse).'] },
+	{ years: ['1983'], lines: ['Hommage à Ernest Ansermet, Genève (Suisse).'] },
+	{
+		years: ['1982'],
+		lines: ['Festival "Musique et Neige", Les Diablerets (Suisse).', 'Semaines Académiques de Musiques, Lenk (Suisse).'],
+	},
+	{
+		years: ['1981'],
+		lines: ['Festival Hector Berlioz, Lyon (France).', 'Festival Peintures et Musiques, Montreux (Suisse).'],
+	},
+	{ years: ['1980', '1981', '1982', '1989'], lines: ['Festival Yehudi Menuhin, Gstaad (Suisse).'] },
+];
+const participationRows = participations.map(({ years, lines }) => ({
+	id: years.join('-'),
+	years,
+	html: lines.join('<br />'),
+}));
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
+<BaseLayout title="Peintre française de l'Abstraction lyrique">
+	<div class="bio">
+		<h1>Accueil</h1>
+		<p>
+			<Image src={portrait} alt="Mireille Berrard" width={295} height={205} densities={[1, 2]} class="float-right" />
+			<strong>Mireille Berrard</strong> (1930-2005). Peintre française de l'Abstraction lyrique. Son style unique joignant
+			peinture gestuelle et musique lui conféra une renommée internationale. Elle est également connue du monde
+			bibliophilique pour ses illustrations d'Albert Camus, Paul Valéry, Saint-John Perse, Colette, Clavel...
+		</p>
+
+		<h1>Biographie</h1>
+		<p>
+			Elle naît le 30 novembre 1930 à Oran. Sa vocation irrépressible, très précoce pour le dessin, s'épanouit dans un
+			milieu favorable à l'expression graphique. Son sens inné de la lumière, du mouvement et de l'espace la fait très
+			tôt remarquer. A 10 ans, elle est initiée à la peinture à l'huile par Philippe d'Anthony, prix de Rome. Inscrite à
+			l'école des Beaux-arts d'Oran, elle s'y signale par des prix d'excellence. Parallèlement, elle étudie avec passion
+			la musique et joue du piano avec délice.
+		</p>
+		<p>
+			Au moment du choix, elle privilégiera le trait et partira à Paris en 1948 pour compléter une formation déjà solide
+			: Ecole des Arts appliqués (élève du graveur Germaine de Coster), puis Ecole normale supérieure de l'Enseignement
+			technique (élève du sculpteur Zwoboda). Elle s'intéresse alors aux techniques du livre et à diverses techniques
+			d'illustration : gravure, lithographie, sérigraphie...
+		</p>
+		<p>
+			En 1973, à Berlin où elle exposait ses peintures abstraites, Georges Mathieu, chef de file français de
+			l'Abstraction lyrique, la distingue pour &quot;l'extrême élégance et le raffinement de son geste&quot;. Cette
+			rencontre est capitale pour son œuvre: à son contact, elle s'ouvre à l'Orient. Elle s'instruit alors à la peinture
+			zen avec un maître japonais. Conjointement, elle travaille pour les éditions bibliophiliques (Vialetey, Heures
+			Claires), illustrant poètes et écrivains.
+		</p>
+		<p>
+			En 1980, elle allie sa culture musicale à ses talents de plasticienne et crée des œuvres qui, selon les mots
+			d'Olivier Messiaen, sont des &quot;équivalences graphiques sons/couleurs&quot;. Une deuxième rencontre d'importance
+			orientera son destin artistique. En 1981, alors qu'elle expose à Gstaad (Suisse) ses compositions de musique,
+			Yehudi Menuhin reconnaît sa spécificité unique et l'encourage vivement à poursuivre dans cette voie.
+		</p>
+		<p>
+			<Image
+				src={avecMenuhin}
+				alt="Mireille Berrard et Yehudi Menuhin"
+				width={323}
+				height={207}
+				densities={[1, 2]}
+				class="float-left"
+			/>
+			Elle exposera alors en Europe, à Miami et Montréal, en marge des festivals internationaux de musique et apportera
+			sa participation aux commémorations rendant hommage aux grands compositeurs. Compositions &quot;autour de&quot; et
+			&quot;de&quot; Bach, Bartók, Berg, Chabrier, Chopin, Debussy, Gershwin, Liszt, Mahler, Messiaen, Mendelssohn,
+			Mozart, Rachmaninov, Ravel, Saint-Saëns, Schubert, Scriabine, R. Strauss, Stravinski, Tchaïkovski, Vivaldi, toutes
+			issues d'un travail musicologique approfondi, d'une écoute intense, amoureuse et critique d'interprètes et chefs
+			divers, réitérée maintes fois. L'incorporation du morceau choisi, nourrie de la connaissance structural qui a
+			présidé à sa composition et de l'écoute attentive de diverses interprétations, est transcrite picturalement en un
+			jaillissement gestuel affirmé tout de finesse et de subtilité, totalement fidèle. &quot;Le monde est un système de
+			correspondances&quot; se plaisait-elle à dire.
+		</p>
+		<p>
+			Couleur des sons, tracés de la mélodie, des émotions et spiritualités, chant lèvres closes qu'il n'est cependant
+			pas nécessaire d'être musicien, mélomane ou connaisseur du morceau qui l'a inspiré, pour en saisir et ressentir
+			l'intensité, l'esprit et la beauté.
+		</p>
+		<p>Représentation de mouvements musicaux, mais art totalement visuel. Apothéose du geste !</p>
+		<p>
+			En 2000, elle assiste à Leipzig aux diverses manifestations commémoratives du 250e anniversaire de la mort de J.S.
+			Bach. Sur le sol natal du Cantor, dans son environnement germanique actuel et passé, un déclic l'amène à développer
+			une nouvelle manière : elle introduit des collages de partitions musicales ou, plus rarement, de gravures d'époque
+			dans ses peintures sur papier.
+		</p>
+		<p class="left">
+			Parcours atypique d'une artiste &quot;avant-gardiste&quot;, qui partagea 50 ans de sa vie, entre Paris et Lyon
+			(hormis les expositions en France et à l'étranger), peignant inlassablement à l'écoute de musique
+			&quot;savante&quot;, curieuse du monde et des êtres. Voyageuse infatigable en perpétuelle recherche du sacré.
+		</p>
+		<p class="left">Elle décède brutallement à Montréal en décembre 2005.</p>
+		<p><a href="/english-bio.html" hreflang="en">Click here for the english biography</a></p>
+	</div>
+
+	<h1 class="spaced">Prix et distinctions</h1>
+	<ul>
+		<li>Médaille d’Or du concours “Art non figuratif” Vienne 1979</li>
+		<li>Médaille d’Or du Salon des Artistes Viennois 1979</li>
+		<li>Grand Prix &quot;Signatures&quot;. Catégorie &quot;Art Abstrait&quot; Paris 1981</li>
+		<li>Médaille d'Or avec rosette de la Fédération Nationale de la Culture Française Paris 1984</li>
+		<li>Cravate d'Or avec rosette de la Fédération Nationale de la Culture Française Paris 1991</li>
+		<li>Médaille d'Or du Monde de la Culture et des Arts Cannes 2000 - 2010</li>
+		<li>Médaille d'Argent Art-Inter, Salon Prestige, Lyon 2012</li>
+		<li>Grand Prix de peinture, Espace Miramar, Cannes 2013-2015</li>
+		<li>1er Prix de peintures &quot;Art Abstrait&quot;, Espace Culture Miramar, Cannes 2017</li>
+	</ul>
+
+	<h1>Participations</h1>
+	<ExpositionsTable rows={participationRows} stripe="even" caption="Participations à des festivals et commémorations" />
+
+	<h1 class="spaced">Articles et revues</h1>
+	<ul>
+		<li>Terre d'Europe n°52, Bruxelles, Avril 1976</li>
+		<li>Catalogue Hector Berlioz, Lyon, Septembre 1981</li>
+		<li>Visages du XXe Siècle, Paris, Janvier/Février 1982</li>
+		<li>La Revue Noire n° 4 : &quot;Lettres de Chine&quot;, Montpellier, 1989</li>
+		<li>La Revue Suisse : “Gstaad My Love” n°9, Décembre 1993.</li>
+		<li>Le Progrès, Rhône, Décembre 2002.</li>
+		<li>Bach en Combrailles, Auvergne, Août 2002.</li>
+		<li>Herbasse à Saint-Donat, Drôme, Juillet 2003.</li>
+		<li>&quot;Ottobeurer Konzerte&quot;, Ottobeuren, Allemagne, Juillet 2004.</li>
+	</ul>
+
+	<h1 class="spaced">Illustrations</h1>
+	<p><strong>Bibliophilie</strong></p>
+	<ul>
+		<li>Le Cimetière Marin de Paul Valéry : éditions Vialetay, Paris 1965</li>
+		<li>L'Étranger d'Albert Camus : Les Heures Claires, Paris 1976</li>
+		<li>Noces d'Albert Camus : Arts et Couleurs, Monaco 1976</li>
+		<li>Poèmes d’avant le Silence d'Yves Robin : Le Grimoire, Paris 1988</li>
+	</ul>
+	<ul>
+		<li>
+			Livres d'atelier, à compte d'auteur, 5 originaux en exemplaires uniques crée en 2000 à l'occasion du 250 ème
+			anniversaire de la mort de J.S. Bach
 			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
+				<li>L'Offrande en si</li>
+				<li>Le Jardin de Musique</li>
+				<li>Béatitude</li>
+				<li>Aria Passionata</li>
+				<li>Soli Deo Gloria</li>
 			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+		</li>
+	</ul>
+	<ul>
+		<li>
+			Soieries Lyonnaises : &quot;Prise de la Bastille&quot; : impressions sur soie. Création 1989 pour le Bicentenaire
+			de la Révolution Française : Foulards (90 x 90 cm, 63 gr.) et pochette (43 x 43 cm, sur pongé).
+		</li>
+	</ul>
+	<p><strong>Livres pour enfants</strong></p>
+	<ul>
+		<li>Séverine et le parapluie rouge / Monique-Reine Avry (pseud.). - La Librairie Bleue, Québec 1988</li>
+		<li>La Farandole de Clock / Monique-Reine Avry (pseud.). - S.Brault de Bournonville, Grenoble, 1997</li>
+		<li>
+			Picky, le petit canard boiteux / Monique-Reine Avry (pseud.). - Bucdom, Saint-Bonnet-les-Oules (F-42330), 2000
+		</li>
+	</ul>
+	<p>
+		<strong
+			>Illustrations d'écrivains et poètes en exemplaire unique pour diverses manifestations<br />
+			(commémorations, rétrospectives, hommages)</strong
+		>
+	</p>
+	<ul>
+		<li>Paul Valéry : &quot;Album de Vers Anciens&quot; et &quot;Charmes&quot;, 1965</li>
+		<li>Saint-John Perse : &quot;Amers&quot; et &quot;Vents&quot;, 1972</li>
+		<li>
+			Colette : &quot;La Maison de Claudine&quot;, &quot;Sido&quot;, &quot;Les Vrilles de la Vigne&quot;, &quot;Le
+			Dialogue des Bêtes&quot;, 1973 et 1974
+		</li>
+		<li>Jules Supervielle : &quot;Gravitations&quot; et &quot;Brumes du Passé&quot;, 1975</li>
+		<li>Albert Camus : &quot;L'Été&quot;, 1977</li>
+		<li>Bernard Clavel : &quot;Les Fruits de l'Hiver&quot;, 1977</li>
+		<li>
+			&quot;Neuf créations poétiques&quot; avec gouaches originales de Mireille Berrard et textes inédits de Michel
+			Boboth, (écrivain), Paris 1983.
+		</li>
+		<li>
+			Illustration de la 1ère page du titre du livre &quot;L'Or Bleu&quot; de Samarkand, par Frédérique
+			Beaupertuis-Bressand, Paris 1997.
+		</li>
+	</ul>
+
+	<h1 class="spaced">Expositions personnelles</h1>
+	<ExpositionsTable rows={personnelles} stripe="odd" caption="Expositions personnelles par année" />
+</BaseLayout>
+
+<style>
+	.bio p {
+		text-align: justify;
+	}
+
+	.bio p.left {
+		text-align: left;
+	}
+
+	.spaced {
+		margin-top: 2.5em;
+	}
+</style>

@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleEntry from '../components/ArticleEntry.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sortArticles, toArticleView } from '../lib/articles';
+import { resolveDocument } from '../lib/documents';
+
+const articles = sortArticles(await getCollection('articles')).map((entry) => toArticleView(entry, resolveDocument));
+---
+
+<BaseLayout title="Articles">
+	<h1>Articles</h1>
+	{articles.map((article) => <ArticleEntry {...article} />)}
+</BaseLayout>

@@ -1,0 +1,97 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { type Galerie, resolveGalleryImage } from '../data/galeries';
+
+interface Props {
+	galerie: Galerie;
+}
+
+const { galerie } = Astro.props;
+const { height, carre } = galerie.vignette;
+
+const oeuvres = await Promise.all(
+	galerie.oeuvres.map(async (oeuvre) => {
+		const src = resolveGalleryImage(galerie.dossier, oeuvre.image);
+		const large = await getImage({ src, width: Math.min(src.width, 1600), format: 'webp' });
+		const thumb = oeuvre.miniature ? resolveGalleryImage(galerie.dossier, oeuvre.miniature) : src;
+		return { ...oeuvre, src: thumb, large: large.src, caption: [oeuvre.alt, ...(oeuvre.legende ?? [])].join('\n') };
+	}),
+);
+---
+
+<div class="gallery" style={`--columns: ${galerie.columns}`}>
+	{
+		oeuvres.map((oeuvre) => (
+			<figure>
+				<a href={oeuvre.large} data-lightbox="" data-caption={oeuvre.caption}>
+					<Image
+						src={oeuvre.src}
+						alt={oeuvre.alt}
+						height={height}
+						width={carre ? height : undefined}
+						fit={carre ? 'cover' : undefined}
+						densities={[1, 2]}
+					/>
+				</a>
+				<figcaption>
+					<strong>
+						{oeuvre.titre.map((line, i) => (
+							<>
+								{i > 0 && <br />}
+								{line}
+							</>
+						))}
+					</strong>
+					{oeuvre.details && (
+						<>
+							<br />
+							{oeuvre.details}
+						</>
+					)}
+					{oeuvre.statut && (
+						<>
+							<br />
+							<strong>{oeuvre.statut}</strong>
+						</>
+					)}
+				</figcaption>
+			</figure>
+		))
+	}
+</div>
+
+<style>
+	.gallery {
+		display: grid;
+		grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+		gap: 6px;
+		margin-block: 24px;
+	}
+
+	figure {
+		margin: 0;
+		padding: 3px;
+		text-align: center;
+	}
+
+	a {
+		display: inline-block;
+		margin-top: 4px;
+	}
+
+	img {
+		display: block;
+		height: auto;
+		max-width: 100%;
+	}
+
+	figcaption {
+		margin-top: 2px;
+	}
+
+	@media (max-width: 720px) {
+		.gallery {
+			grid-template-columns: repeat(min(var(--columns), 2), minmax(0, 1fr));
+		}
+	}
+</style>

@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+import bgHeader from '../assets/design/bg-header.jpg';
+import logo from '../assets/design/logo-mb.jpg';
+import FacebookBox from '../components/FacebookBox.astro';
+import Lightbox from '../components/Lightbox.astro';
+import SideMenu from '../components/SideMenu.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/global.css';
+
+interface Props {
+	/** Page name, shown after "Mireille Berrard : " in the browser tab. */
+	title: string;
+	description?: string;
+	lang?: string;
+}
+
+const {
+	title,
+	description = "Mireille Berrard (1930-2005), peintre française de l'Abstraction lyrique : peintures musicales, gouaches, huiles et livres illustrés.",
+	lang = 'fr',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{`Mireille Berrard : ${title}`}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={`Mireille Berrard : ${title}`} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+	</head>
+	<body>
+		<div class="page">
+			<header class="site-header" style={`--header-bg: url(${bgHeader.src})`}>
+				<a href="/" class="logo" title="Mireille Berrard">
+					<Image src={logo} alt="Mireille Berrard" width={250} height={149} loading="eager" />
+				</a>
+			</header>
+			<div class="rule" role="presentation"></div>
+			<div class="columns">
+				<aside class="sidebar">
+					<SideMenu />
+					<FacebookBox />
+				</aside>
+				<main class="content">
+					<slot />
+				</main>
+			</div>
+			<div class="rule rule-footer" role="presentation"></div>
+			<SiteFooter />
+		</div>
+		<Lightbox />
+	</body>
+</html>
+
+<style>
+	.page {
+		max-width: var(--page-width);
+		margin-inline: auto;
+	}
+
+	.site-header {
+		display: flex;
+		background: var(--header-bg) no-repeat center right;
+	}
+
+	.logo {
+		display: block;
+		width: 279px;
+		padding-block: 10px;
+		text-align: center;
+	}
+
+	.logo img {
+		display: block;
+		margin-inline: auto;
+	}
+
+	.rule {
+		height: 5px;
+		background: var(--color-rule);
+	}
+
+	.rule-footer {
+		margin-block: 25px 5px;
+	}
+
+	.columns {
+		display: grid;
+		grid-template-columns: var(--menu-width) minmax(0, 1fr);
+	}
+
+	.content {
+		margin-top: 25px;
+		padding-left: 35px;
+		font-size: 12px;
+	}
+
+	/* Grid items do not collapse margins: drop the first heading's top margin like the original table cell did. */
+	.content > :global(:first-child),
+	.content > :global(:first-child > :first-child) {
+		margin-top: 0;
+	}
+
+	@media (max-width: 760px) {
+		.site-header {
+			background-size: auto 100%;
+		}
+
+		.logo {
+			width: auto;
+			padding-inline: 10px;
+			background: rgb(255 255 255 / 85%);
+		}
+
+		.columns {
+			grid-template-columns: 1fr;
+		}
+
+		/* Menu stays on top; the Facebook box moves after the content. */
+		.sidebar {
+			display: contents;
+		}
+
+		.sidebar > :global(.facebook-box) {
+			order: 2;
+			margin: 25px auto 0;
+		}
+
+		.content {
+			padding-left: 0;
+		}
+	}
+</style>

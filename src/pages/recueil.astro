@@ -1,0 +1,117 @@
+---
+import { getImage, Image } from 'astro:assets';
+import catalogue from '../assets/images/catalogue-peintures-musicales.jpg';
+import { CONTACT_EMAIL } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const large = await getImage({ src: catalogue, format: 'webp' });
+const caption =
+	'"Mireille Berrard - Peintures musicales"\nBeau livre en couleur (de format 21 cm x 21 cm) de 48 pages illustré avec 50 oeuvres retracant la période de l\'artiste "peintures musicales".';
+
+const fields = [
+	{ name: 'nom', label: 'Nom', required: true, type: 'text', autocomplete: 'name' },
+	{ name: 'adresse', label: 'Adresse', required: true, type: 'text', autocomplete: 'street-address' },
+	{ name: 'ville', label: 'Ville', required: true, type: 'text', autocomplete: 'address-level2' },
+	{ name: 'codepostal', label: 'Code postal', required: true, type: 'text', autocomplete: 'postal-code' },
+	{ name: 'pays', label: 'Pays', required: true, type: 'text', autocomplete: 'country-name' },
+	{ name: 'telephone', label: 'Téléphone', required: false, type: 'tel', autocomplete: 'tel' },
+	{ name: 'email', label: 'Adresse de courriel de correspondance', required: true, type: 'email', autocomplete: 'email' },
+	{ name: 'nombre-exemplaire', label: "Nombre d'exemplaire désiré", required: true, type: 'number', autocomplete: 'off' },
+] as const;
+---
+
+<BaseLayout title="Catalogue de l'artiste">
+	<h1>Catalogue de l'artiste</h1>
+
+	<div class="catalogue">
+		<a href={large.src} data-lightbox="" data-caption={caption} class="catalogue-cover">
+			<Image src={catalogue} alt="Mireille Berrard - Peintures musicales" width={159} height={155} fit="cover" densities={[1, 2]} />
+		</a>
+		<p>
+			Beau recueil en couleur (de format 21 cm x 21 cm de 48 pages sur papier glacé) illustré avec 50 oeuvres retracant
+			la période de l'artiste &quot;peintures musicales&quot;.
+		</p>
+		<p>
+			Prix 19 euros taxes incluses<br />
+			Frais de livraison à la charge du client.
+		</p>
+	</div>
+
+	<!-- Static site: the order is sent by the visitor's e-mail client. -->
+	<form class="order-form" action={`mailto:${CONTACT_EMAIL}?subject=Commande du catalogue`} method="post" enctype="text/plain">
+		{
+			fields.map((field) => (
+				<div class="field">
+					<label for={field.name}>
+						{field.label}
+						{field.required && ' *'} :
+					</label>
+					<input
+						id={field.name}
+						name={field.name}
+						type={field.type}
+						required={field.required}
+						autocomplete={field.autocomplete}
+						min={field.type === 'number' ? 1 : undefined}
+					/>
+				</div>
+			))
+		}
+		<div class="field">
+			<label for="commentaires">Commentaire :</label>
+			<textarea id="commentaires" name="commentaires" cols="45" rows="5"></textarea>
+		</div>
+		<div class="field">
+			<span></span>
+			<button type="submit">Envoyer</button>
+		</div>
+	</form>
+</BaseLayout>
+
+<style>
+	.catalogue {
+		margin-top: 2.5em;
+		display: flow-root;
+	}
+
+	.catalogue-cover {
+		float: left;
+		margin: 0 10px 10px;
+	}
+
+	.catalogue-cover img {
+		display: block;
+		border: 1px solid #bbb;
+	}
+
+	.order-form {
+		margin-block: 2.5em 8em;
+	}
+
+	.field {
+		display: grid;
+		grid-template-columns: 27% minmax(0, 1fr);
+		align-items: center;
+		gap: 4px;
+		margin-bottom: 4px;
+	}
+
+	.field:has(textarea) {
+		align-items: start;
+	}
+
+	.field:last-child {
+		margin-top: 2em;
+	}
+
+	input,
+	textarea,
+	button {
+		justify-self: start;
+		max-width: 100%;
+	}
+
+	input {
+		width: 185px;
+	}
+</style>
